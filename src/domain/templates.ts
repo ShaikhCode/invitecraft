@@ -1,0 +1,132 @@
+import type { Invite } from "@/domain/invitation";
+// IDs are persisted in drafts and links. Append new templates to keep IDs stable.
+export const templates = [
+  {
+    name: "Bluebell",
+    occasion: "Wedding",
+    title: "Amelia & James",
+    subtitle: "Together with our families",
+    venue: "Willow House, Bath",
+    opening: "Envelope",
+  },
+  {
+    name: "Royal Court",
+    occasion: "Wedding",
+    title: "Aarav & Meera",
+    subtitle: "The wedding of",
+    venue: "City Palace, Jaipur",
+    opening: "Doors",
+  },
+  {
+    name: "Cherry Bow",
+    occasion: "Birthday",
+    title: "Sofia’s 21st",
+    subtitle: "You’re invited to",
+    venue: "Rose Garden, London",
+    opening: "Confetti",
+  },
+  {
+    name: "Editorial",
+    occasion: "Engagement",
+    title: "Eva & Noah",
+    subtitle: "We’re engaged",
+    venue: "The Loft, Brooklyn",
+    opening: "Envelope",
+  },
+  {
+    name: "Crescent",
+    occasion: "Nikah",
+    title: "Zara & Ali",
+    subtitle: "In the name of Allah",
+    venue: "Pearl Hall, Delhi",
+    opening: "Arch",
+  },
+  {
+    name: "After Hours",
+    occasion: "College festival",
+    title: "Pulse Fest",
+    subtitle: "Campus presents",
+    venue: "Main Quad, Pune",
+    opening: "Ticket",
+  },
+  {
+    name: "Disco Fever",
+    occasion: "Party",
+    title: "Disco Night",
+    subtitle: "Join us for",
+    venue: "Club 54, Goa",
+    opening: "Curtains",
+  },
+  {
+    name: "Gatsby",
+    occasion: "Anniversary",
+    title: "Rose & Ray",
+    subtitle: "25 years together",
+    venue: "Grand Hotel, Paris",
+    opening: "Doors",
+  },
+  {
+    name: "Forum",
+    occasion: "Professional",
+    title: "Design Week",
+    subtitle: "Summit 2027",
+    venue: "Town Hall, Mumbai",
+    opening: "Ticket",
+  },
+  {
+    name: "Olive Grove",
+    occasion: "Walima",
+    title: "Noor & Omar",
+    subtitle: "Join our celebration",
+    venue: "Palm House, Dubai",
+    opening: "Arch",
+  },
+  {
+    name: "Up & Away",
+    occasion: "Birthday",
+    title: "Leo turns 5",
+    subtitle: "Hip hip hooray",
+    venue: "Park Lane, London",
+    opening: "Confetti",
+  },
+  {
+    name: "Golden Hour",
+    occasion: "Custom",
+    title: "Beach Picnic",
+    subtitle: "Meet us by the sea",
+    venue: "Sunset Beach, Goa",
+    opening: "Curtains",
+  },
+] as const;
+export const themes: string[] = templates.map((t) => t.name);
+export const occasions: string[] = templates.map((t) => t.occasion);
+export function sample(theme: number): Invite {
+  const { occasion, title, subtitle, venue, opening } = templates[theme];
+  return {
+    theme,
+    occasion,
+    title,
+    subtitle,
+    message: "We would love to celebrate with you.",
+    events: [
+      {
+        name: occasion,
+        date: "2027-10-16",
+        time: "18:00",
+        venue,
+        dress: "",
+      },
+    ],
+    phone: "",
+    email: "",
+    guest: "",
+    language: "English",
+    opening,
+    color: "",
+    font: "Default",
+    layout: "Default",
+    decorations: true,
+    photo: "",
+    music: "",
+  };
+}

@@ -1,0 +1,325 @@
+﻿.ic-studio {
+  --edge: #dfdbd4;
+  --muted: #6d685f;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / clamp(375px, 34%, 500px) 1fr;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ic-studio > header,
+.ic-editor > footer,
+.ic-studio button,
+.ic-upload label,
+.ic-upload,
+.ic-studio .ic-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ic-studio > header {
+  grid-column: 1/-1;
+  border-bottom: 1px solid var(--edge);
+  padding: 14px clamp(12px, 2vw, 36px);
+}
+.ic-studio > header strong {
+  font:
+    600 24px Georgia,
+    serif;
+  letter-spacing: -1px;
+}
+.ic-studio button,
+.ic-upload label {
+  min-height: 42px;
+  justify-content: center;
+  border-radius: 30px;
+  padding: 0 11px;
+  font-weight: 600;
+  transition: background-color 0.18s;
+}
+.ic-studio button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ic-studio button:hover:enabled,
+.ic-upload label:hover {
+  background: #ede9e2;
+}
+.ic-studio .ic-primary,
+.ic-studio .ic-preview {
+  padding: 0 19px;
+}
+.ic-studio .ic-primary {
+  background: var(--accent);
+  color: white;
+}
+.ic-studio .ic-primary:hover:enabled {
+  background: #963617;
+}
+.ic-studio .ic-outline,
+.ic-studio .ic-preview,
+.ic-upload label {
+  border: 1px solid #cdc8c0;
+}
+.ic-status,
+.ic-editor > footer span,
+.ic-studio small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.ic-status {
+  margin-right: auto;
+}
+.ic-canvas {
+  display: grid;
+  grid-area: 2 / 2;
+  place-items: center;
+  background: #e8e5de;
+  background-image: radial-gradient(#d5d1c9 0.8px, transparent 0.8px);
+  background-size: 18px 18px;
+  min-width: 0;
+  container-type: size;
+}
+.ic-canvas img {
+  display: block;
+  aspect-ratio: 5/7;
+  width: min(84cqw, 62cqh, 580px);
+  box-shadow:
+    0 2px 4px #32271616,
+    0 10px 24px #3227161f,
+    0 25px 55px #32271612;
+}
+.ic-editor {
+  grid-area: 2 / 1;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--edge);
+  min-height: 0;
+  background: #fffefa;
+}
+.ic-editor nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--edge);
+  padding: 0 12px;
+}
+.ic-editor nav button {
+  border-radius: 0;
+  min-height: 54px;
+  color: var(--muted);
+  padding: 0;
+}
+.ic-editor nav [aria-current] {
+  color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
+}
+.ic-fields {
+  flex: 1;
+  overflow: auto;
+  padding: clamp(20px, 2vw, 34px);
+  overscroll-behavior: contain;
+}
+.ic-fields > * + *,
+.ic-fields fieldset > * + * {
+  margin-top: 17px;
+}
+.ic-editor h1 {
+  font:
+    400 32px/1.1 Georgia,
+    serif;
+  letter-spacing: -1px;
+  margin: 0 0 24px;
+  outline: none;
+}
+.ic-editor label,
+.ic-editor small {
+  display: block;
+}
+.ic-editor small {
+  margin-top: 9px;
+}
+.ic-editor label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.ic-editor input:not([type="checkbox"], [type="file"]),
+.ic-editor textarea,
+.ic-editor select {
+  appearance: auto;
+  background: white;
+  border: 1px solid #d6d1c8;
+  padding: 10px 12px;
+  color: inherit;
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  min-width: 0;
+  border-radius: 9px;
+  line-height: 1.45;
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 15px;
+  min-height: 44px;
+}
+.ic-editor input[type="color"] {
+  cursor: pointer;
+}
+.ic-editor textarea {
+  resize: vertical;
+}
+.ic-editor :is(input, textarea, select):focus,
+.ic-upload label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.ic-checkbox input {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+}
+.ic-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.ic-editor fieldset {
+  min-width: 0;
+  padding: 12px 0;
+  border: none;
+  border-top: 1px solid var(--edge);
+}
+.ic-editor legend {
+  color: var(--accent);
+  font-weight: 600;
+  padding-right: 10px;
+}
+.ic-editor fieldset button {
+  color: var(--accent);
+}
+.ic-upload {
+  gap: 2px;
+}
+.ic-upload label {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  flex: 1;
+  padding: 0 5px;
+  line-height: 1.1;
+}
+.ic-upload button {
+  padding: 0 6px;
+}
+.ic-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+}
+.ic-editor audio {
+  width: 100%;
+}
+.ic-editor > [role] {
+  padding: 10px 20px;
+  background: #fbeddc;
+  color: #853512;
+}
+.ic-editor > footer {
+  margin: 0;
+  justify-content: space-between;
+  padding: 14px clamp(12px, 2vw, 32px);
+  border-top: 1px solid var(--edge);
+}
+@media (max-width: 740px) and (orientation: portrait), (max-width: 580px) {
+  .ic-studio {
+    grid-template: auto 31dvh minmax(0, 1fr) / 100%;
+  }
+  .ic-studio > header {
+    padding: 7px;
+    gap: 0;
+  }
+  .ic-studio > header button {
+    padding: 0 9px;
+  }
+  .ic-studio > header strong {
+    font-size: 20px;
+  }
+  .ic-status {
+    font-size: 0;
+  }
+  .ic-studio .ic-preview {
+    border: 0;
+    margin-right: 4px;
+  }
+  .ic-preview span {
+    display: none;
+  }
+  .ic-canvas {
+    grid-area: 2 / 1;
+  }
+  .ic-editor {
+    grid-area: 3 / 1;
+    border-right: 0;
+  }
+  .ic-editor nav button {
+    min-height: 44px;
+  }
+  .ic-editor > footer {
+    padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  }
+  .ic-editor h1 {
+    font-size: 25px;
+    margin-bottom: 16px;
+  }
+  .ic-editor input:not([type="checkbox"], [type="file"]),
+  .ic-editor textarea,
+  .ic-editor select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .ic-studio > header strong {
+    display: none;
+  }
+}
+@media (max-height: 580px) {
+  .ic-editor nav button {
+    min-height: 36px;
+  }
+  .ic-studio > header,
+  .ic-editor > footer {
+    padding-block: 3px;
+  }
+}
+@media (max-height: 580px) and (max-width: 580px) {
+  .ic-studio {
+    grid-template-rows: auto 0 minmax(0, 1fr);
+  }
+}
+@media (max-width: 740px) {
+  .ic-studio > header .ic-primary,
+  .ic-studio > header .ic-preview {
+    padding-inline: 10px;
+  }
+  .ic-studio > header strong {
+    font-size: 18px;
+  }
+  .ic-editor {
+    min-width: 0;
+  }
+}
+.ic-studio .ic-upload label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+}
+.ic-upload label:focus-within {
+  outline: 2px solid var(--accent);
+}

@@ -1,0 +1,49 @@
+{
+  "name": "invitecraft",
+  "version": "1.0.0",
+  "description": "Local-first interactive invitations and guest passes",
+  "scripts": {
+    "test": "tsx --test \"tests/unit/*.test.ts\"",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "check": "next typegen && tsc --noEmit",
+    "e2e": "playwright test",
+    "fonts": "node scripts/embed-fonts.mjs",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"tests/**/*.ts\" \"scripts/*.mjs\" \"*.config.*\"",
+    "release": "node scripts/package-release.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "fflate": "^0.8.4",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.91.0",
+    "next": "^16.5.1",
+    "papaparse": "^5.7.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/papaparse": "^5.5.3",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "jsqr": "^1.4.0",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/bodoni-moda": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1"
+  }
+}
